@@ -2,18 +2,21 @@
 
 ## Overview
 
-The **Virtual Mouse** is a computer vision project that allows users to control their computer's mouse pointer using hand gestures instead of a physical mouse. The system uses a webcam to detect and track hand movements in real time with the help of **OpenCV** and **MediaPipe Hands**. By moving the index finger, the cursor moves across the screen, and bringing the thumb close to the index finger performs a mouse click.
+The **Virtual Mouse** is a computer vision project that enables users to control their computer without a physical mouse. Using a webcam, the system tracks hand movements in real time with **OpenCV** and **MediaPipe Hands**, allowing users to move the cursor and perform mouse actions through simple hand gestures.
 
-This project demonstrates how computer vision and hand tracking can be used to create a simple human-computer interaction system without requiring any additional hardware.
+The application maps the index finger's position to the screen for smooth cursor movement, while different thumb-to-finger gestures trigger actions such as **left click**, **right click**, and **taking screenshots**. Cursor smoothing and gesture delay mechanisms help provide accurate and stable control while reducing unintended actions.
 
 ## Features
 
 * 🎥 Real-time hand tracking using a webcam
-* 🖐️ Detects a single hand with high accuracy
-* 🖱️ Controls the mouse cursor using the index finger
-* 👆 Performs left-click when the thumb and index finger come close together
-* ✨ Smooth cursor movement using interpolation and movement smoothing
-* 📍 Displays hand landmarks and finger positions on the camera feed
+* 🖱️ Move the mouse cursor with the index finger
+* 👆 Left-click using a thumb + index finger gesture
+* 👉 Right-click using a thumb + middle finger gesture
+* 📸 Capture screenshots using a thumb + ring finger gesture
+* ✨ Smooth cursor movement with interpolation and motion smoothing
+* 🖐️ Visual display of hand landmarks and finger tracking
+* ⏱️ Gesture cooldown to prevent accidental repeated clicks
+* 💾 Automatically saves screenshots with sequential filenames
 * ❌ Press **Q** to exit the application
 
 ## Technologies Used
@@ -23,24 +26,31 @@ This project demonstrates how computer vision and hand tracking can be used to c
 * MediaPipe
 * NumPy
 * PyAutoGUI
-* Math Module
+* Math
+* Time
 
 ## How It Works
 
-1. The webcam captures live video frames.
-2. MediaPipe detects the hand and identifies 21 hand landmarks.
-3. The position of the index finger is mapped from camera coordinates to the screen resolution.
-4. Cursor movement is smoothed to reduce jitter and provide a natural experience.
-5. The distance between the thumb and index finger is continuously calculated.
-6. When the distance becomes smaller than the predefined threshold, a left mouse click is triggered.
+1. The webcam continuously captures live video frames.
+2. MediaPipe detects a single hand and identifies its 21 landmarks.
+3. The position of the index finger is mapped from camera coordinates to the computer screen.
+4. Cursor movement is smoothed using interpolation to reduce jitter.
+5. The distances between the thumb and the index, middle, and ring fingers are continuously calculated.
+6. Different gestures trigger different actions:
+
+   * **Thumb + Index Finger** → Left Mouse Click
+   * **Thumb + Middle Finger** → Right Mouse Click
+   * **Thumb + Ring Finger** → Capture and save a screenshot
+7. A cooldown timer prevents multiple actions from being triggered unintentionally.
 
 ## Project Structure
 
-```
+```text
 Virtual-Mouse/
 │── virtual_mouse.py
 │── requirements.txt
 │── README.md
+│── screenshots/
 ```
 
 ## Installation
@@ -48,16 +58,16 @@ Virtual-Mouse/
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/Virtual-Mouse.git
+git clone https://github.com/code-with-SKS/Virtual-Mouse.git
 ```
 
-Navigate to the project folder:
+Move into the project directory:
 
 ```bash
 cd Virtual-Mouse
 ```
 
-Install the required libraries:
+Install the required dependencies:
 
 ```bash
 pip install opencv-python mediapipe pyautogui numpy
@@ -69,36 +79,50 @@ Run the project:
 python virtual_mouse.py
 ```
 
-## Controls
+## Gesture Controls
 
-| Gesture                       | Action            |
-| ----------------------------- | ----------------- |
-| Move Index Finger             | Move Mouse Cursor |
-| Thumb + Index Finger Together | Left Click        |
-| Press **Q**                   | Exit Application  |
+| Gesture               | Action             |
+| --------------------- | ------------------ |
+| Move Index Finger     | Move Mouse Cursor  |
+| Thumb + Index Finger  | Left Click         |
+| Thumb + Middle Finger | Right Click        |
+| Thumb + Ring Finger   | Capture Screenshot |
+| Press **Q**           | Exit Application   |
+
+## Requirements
+
+* Python 3.10 or later
+* Webcam
+* Windows, Linux, or macOS
+* Required Python libraries:
+
+  * OpenCV
+  * MediaPipe
+  * NumPy
+  * PyAutoGUI
 
 ## Future Improvements
 
-* Right-click gesture
+* Mouse scrolling using finger gestures
+* Drag-and-drop functionality
 * Double-click gesture
-* Drag and drop support
-* Scroll using finger gestures
+* Volume and brightness control
 * Multi-hand gesture recognition
-* Custom gesture controls
-* Gesture sensitivity adjustment
-* Voice command integration
+* Customizable gesture sensitivity
+* Gesture-based keyboard shortcuts
+* AI-powered gesture customization
 
 ## Applications
 
 * Touch-free computer interaction
 * Accessibility for users with limited mobility
-* Smart classrooms
-* Interactive presentations
-* Gesture-based control systems
-* Computer vision learning projects
+* Smart classrooms and presentations
+* Gesture-controlled kiosks
+* Computer vision and AI learning projects
+* Human-computer interaction research
 
 ## Author
 
 **Saransh Kumar Singh**
 
-If you found this project helpful, consider giving it a ⭐ on GitHub.
+If you found this project useful, consider giving it a ⭐ on GitHub.
